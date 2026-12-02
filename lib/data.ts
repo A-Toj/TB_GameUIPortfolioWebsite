@@ -61,13 +61,14 @@ export const projects: Project[] = [
       "board exports to a single HTML file that anyone can open in a browser.",
     highlights: [
       "Canvas engine with spring and pendulum physics and no runtime libraries. A stress test with 150 photos and 1,000 pen strokes ran at about 70 frames per second.",
+      "Photos flip over to show notes and clickable links on the back, and washi-tape titles label each group.",
       "Strategy-game camera: edge scrolling, a lock that follows an item, and a minimap for jumping around the board.",
       "Sandboxed renderer, strict Content Security Policy, and validation of every board file before it opens.",
     ],
     icon: "image",
     image: {
       ...picture("pinboard", [480, 960, 1920]),
-      alt: "Pinboard showing a coast trip board with four pinned polaroids, sticky notes, arrows and a minimap",
+      alt: "Pinboard showing a coast trip board with a tape title, pinned polaroids (one flipped to its written back), sticky notes and a minimap",
     },
     links: [
       {
