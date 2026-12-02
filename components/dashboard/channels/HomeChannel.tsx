@@ -54,10 +54,12 @@ export default function HomeChannel({ go }: { go: (id: ChannelId) => void }) {
         <div className="panel flex h-full flex-col justify-center p-6 sm:p-7">
           <div className="grid grid-cols-[minmax(0,1fr)] items-center gap-6 sm:grid-cols-[minmax(150px,200px)_1fr] sm:gap-7">
             <img
-              src={media.profile}
+              src={media.profile.src}
+              srcSet={media.profile.srcSet}
+              sizes="(min-width: 640px) 200px, 160px"
               alt={`${profile.gamertag} in a graduation cap and gown`}
-              width={440}
-              height={587}
+              width={480}
+              height={640}
               // LCP image on the default channel: fetch at high priority.
               fetchPriority="high"
               decoding="async"

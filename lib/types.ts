@@ -29,7 +29,7 @@ export interface Project {
   highlights: string[];
   /** Cover glyph (see components/ui/Icon.tsx) and photo, used when there is no screenshot. */
   icon: IconName;
-  cover?: string;
+  cover?: { src: string; srcSet: string };
   image?: { src: string; srcSet: string; alt: string };
   links: ProjectLink[];
   /** Small print under the buttons. */

@@ -15,7 +15,9 @@ export default function ContactChannel() {
     <div className="mx-auto grid max-w-5xl grid-cols-[minmax(0,1fr)] items-stretch gap-5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] md:gap-7">
       <div className="on-floor">
         <img
-          src={media.contact}
+          src={media.contact.src}
+          srcSet={media.contact.srcSet}
+          sizes="(min-width: 768px) 440px, 100vw"
           alt={`${profile.gamertag} smiling at graduation, holding a diploma cover`}
           width={720}
           height={960}

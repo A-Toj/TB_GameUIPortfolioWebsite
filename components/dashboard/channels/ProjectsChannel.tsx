@@ -57,7 +57,7 @@ export default function ProjectsChannel() {
                 ) : (
                   <span className="absolute inset-0 grid place-items-center bg-gradient-to-b from-[#1f8f1f] to-[#0b5a0b] text-white">
                     {p.cover && (
-                      <img src={p.cover} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                      <img src={p.cover.src} srcSet={p.cover.srcSet} sizes="(min-width: 768px) 32vw, 50vw" alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
                     )}
                     <span className="relative grid h-14 w-14 place-items-center rounded-full bg-steel-900/75 md:h-32 md:w-32">
                       <Icon name={p.icon} className="h-7 w-7 md:h-16 md:w-16" />

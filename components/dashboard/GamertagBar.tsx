@@ -4,7 +4,9 @@ export default function GamertagBar() {
   return (
     <div className="panel flex items-center gap-3 py-1.5 pl-1.5 pr-4">
       <img
-        src={media.avatar}
+        src={media.avatar.src}
+        srcSet={media.avatar.srcSet}
+        sizes="40px"
         alt=""
         width={40}
         height={40}

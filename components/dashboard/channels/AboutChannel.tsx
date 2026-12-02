@@ -5,7 +5,9 @@ export default function AboutChannel() {
     <div className="on-floor">
       <div className="panel grid overflow-hidden lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
         <img
-          src={media.about}
+          src={media.about.src}
+          srcSet={media.about.srcSet}
+          sizes="(min-width: 1024px) 50vw, 100vw"
           alt={`${profile.gamertag} seen from behind, looking out at the ocean at sunset`}
           width={1200}
           height={800}

@@ -5,12 +5,22 @@ import { Channel, Project, Role, SkillBranch } from "./types";
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const asset = (path: string) => `${BASE_PATH}${path}`;
 
-// Photos (resized + EXIF-corrected) live in /public/images.
+// A photo exported at several widths; the browser picks the sharpest one it needs.
+export interface Picture {
+  src: string;
+  srcSet: string;
+}
+const picture = (name: string, widths: number[]): Picture => ({
+  src: asset(`/images/${name}-${widths[0]}.webp`),
+  srcSet: widths.map((w) => `${asset(`/images/${name}-${w}.webp`)} ${w}w`).join(", "),
+});
+
+// Photos, re-exported from the full-resolution originals at 1x and 2x.
 export const media = {
-  avatar: asset("/images/avatar.webp"), // 96px square, gamertag bar
-  profile: asset("/images/profile.webp"), // home center piece (the LCP image)
-  about: asset("/images/about.webp"),
-  contact: asset("/images/contact.webp"),
+  avatar: picture("avatar", [96, 192]), // gamertag bar
+  profile: picture("profile", [480, 960]), // home center piece (the LCP image)
+  about: picture("about", [1200, 2400]),
+  contact: picture("contact", [720, 1440]),
 };
 
 export const profile = {
@@ -56,8 +66,7 @@ export const projects: Project[] = [
     ],
     icon: "image",
     image: {
-      src: asset("/images/pinboard-960.webp"),
-      srcSet: `${asset("/images/pinboard-480.webp")} 480w, ${asset("/images/pinboard-960.webp")} 960w`,
+      ...picture("pinboard", [480, 960, 1920]),
       alt: "Pinboard showing a coast trip board with four pinned polaroids, sticky notes, arrows and a minimap",
     },
     links: [
@@ -87,7 +96,7 @@ export const projects: Project[] = [
       "Documented in step-by-step guides for every phase, plus a routine for keeping everything updated.",
     ],
     icon: "server",
-    cover: asset("/images/cover-cliff.webp"),
+    cover: picture("cover-cliff", [880, 1600]),
     links: [{ label: "View on GitHub", href: "https://github.com/A-Toj/home-server-network" }],
   },
   {
@@ -105,7 +114,7 @@ export const projects: Project[] = [
     icon: "images",
     image: {
       src: asset("/images/photo-assistant.webp"),
-      srcSet: `${asset("/images/photo-assistant.webp")} 880w`,
+      srcSet: `${asset("/images/photo-assistant.webp")} 800w`,
       alt: "The Photo Assistant chat showing three matching photos for the request show me photos with a hat",
     },
     links: [{ label: "View on GitHub", href: "https://github.com/A-Toj/photo-assistant" }],
@@ -113,7 +122,7 @@ export const projects: Project[] = [
   {
     id: "car-dealership",
     icon: "database",
-    cover: asset("/images/cover-coast.webp"),
+    cover: picture("cover-coast", [880, 1600]),
     title: "Car Dealership Database System",
     stack: ["PHP", "MariaDB", "SQL", "JavaScript"],
     blurb:
@@ -130,7 +139,7 @@ export const projects: Project[] = [
   {
     id: "terraria-agent",
     icon: "bot",
-    cover: asset("/images/cover-dusk.webp"),
+    cover: picture("cover-dusk", [880, 1600]),
     title: "Terraria AI Agent",
     stack: ["Python", "OpenCV", "mss"],
     blurb:
@@ -146,7 +155,7 @@ export const projects: Project[] = [
   {
     id: "text-to-speech",
     icon: "volume",
-    cover: asset("/images/cover-sea.webp"),
+    cover: picture("cover-sea", [880, 1600]),
     title: "Text-to-Speech Web App",
     stack: ["HTML", "CSS", "JavaScript"],
     blurb:
