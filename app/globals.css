@@ -3,18 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --xbox-green: #92c83e;
   --xbox-deep: #107c10;
 }
 
-html,
-body {
-  height: 100%;
+html {
+  background: #f4f6f6;
 }
 
 body {
-  color: #23271f;
-  background: #b7bdb7;
+  color: #181c1e;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   font-family: var(--font-sans), system-ui, sans-serif;
@@ -25,17 +22,157 @@ body {
    clicks stay ring-free while keyboard/AT users always see focus. */
 :focus-visible {
   outline: 3px solid var(--xbox-deep);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: 3px;
+  border-radius: 8px;
 }
 
-/* --- Dark-gray-to-white dashboard backdrop, with the top sheen baked in ---
-   Both layers are part of the background paint (no separate blurred element),
-   so the backdrop costs nothing to composite. */
+/* --- White-to-dark-gray stage, no texture ---
+   Bright studio wall on top, then a horizon and a darker floor the panels stand
+   on. It is a single background paint: nothing is blurred, animated or composited. */
 .bg-dashboard {
   background:
-    radial-gradient(60% 45% at 50% -5%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 60%),
-    linear-gradient(180deg, #f0f2f0 0%, #b8beb8 42%, #4d524d 100%);
+    radial-gradient(75% 55% at 50% 0%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(180deg, #f4f6f6 0%, #e4e8e9 30%, #c3c9cb 58%, #98a0a3 73%, #666d71 88%, #474d51 100%);
+}
+
+@layer components {
+  /* Glossy console panel */
+  .panel {
+    @apply rounded-panel border border-white shadow-panel;
+    background: linear-gradient(180deg, #ffffff 0%, #fafbfb 55%, #eceff0 100%);
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-control px-4 py-2.5 font-display text-base font-semibold transition duration-150 active:translate-y-px;
+  }
+  .btn-primary {
+    @apply btn text-steel-900;
+    background: linear-gradient(180deg, #a9d95b 0%, #92c83e 50%, #84ba30 51%, #8dc53a 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 1px 2px rgba(24, 28, 30, 0.35);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(180deg, #b6e26c 0%, #9cd047 50%, #8ec339 51%, #97cd45 100%);
+  }
+  .btn-plain {
+    @apply btn border border-steel-300 bg-white text-steel-800 hover:border-steel-500;
+  }
+}
+
+/* Desktop stage effects. Both are plain gradients and transforms: nothing runs per frame. */
+@media (min-width: 1024px) {
+  /* Floor reflection: a fading sliver of light under a panel */
+  .on-floor {
+    position: relative;
+  }
+  .on-floor::after {
+    content: "";
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 34px;
+    margin-top: 2px;
+    border-radius: 14px 14px 0 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0));
+  }
+}
+
+/* Matches the width where Home becomes three columns */
+@media (min-width: 1180px) {
+  /* Home side panels turn toward the center piece, and face you on hover or
+     keyboard focus. */
+  .wing-left,
+  .wing-right {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .wing-left {
+    transform: perspective(1000px) rotateY(11deg);
+    transform-origin: 100% 50%;
+  }
+  .wing-right {
+    transform: perspective(1000px) rotateY(-11deg);
+    transform-origin: 0 50%;
+  }
+  .wing-left:hover,
+  .wing-left:focus-within,
+  .wing-right:hover,
+  .wing-right:focus-within {
+    transform: none;
+  }
+}
+
+/* --- Project shelf ---
+   Phones: a plain two-column grid. Wider: the chosen cover stands in front and the
+   rest recede. Sizes are relative to the shelf, so nothing is measured in JavaScript. */
+.shelf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cover {
+  position: relative;
+  aspect-ratio: 1.5;
+  --haze: 0;
+}
+.cover[aria-selected="true"] .cover-frame {
+  border-color: #92c83e;
+}
+.cover-title {
+  font-size: 14px;
+}
+@media (min-width: 768px) {
+  .shelf {
+    display: block;
+    position: relative;
+    aspect-ratio: 5;
+  }
+  .cover {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 32%;
+    aspect-ratio: 1.6;
+    transform-origin: 0 100%;
+    transform: translate(var(--x), var(--y)) scale(var(--s));
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cover[data-rel="0"] { --x: 0%; --y: 0%; --s: 1; z-index: 4; }
+  .cover[data-rel="1"] { --x: 108%; --y: -4%; --s: 0.76; --haze: 0.1; z-index: 3; }
+  .cover[data-rel="2"] { --x: 190%; --y: -8%; --s: 0.63; --haze: 0.24; z-index: 2; }
+  .cover[data-rel="3"] { --x: 258%; --y: -12%; --s: 0.53; --haze: 0.38; z-index: 1; }
+  .cover[data-rel="4"] { --x: 258%; --y: -12%; --s: 0.53; --haze: 1; z-index: 0; opacity: 0; pointer-events: none; }
+  .cover {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+  .cover-haze {
+    opacity: var(--haze);
+    transition: opacity 0.45s ease;
+  }
+  .cover:hover .cover-haze,
+  .cover:focus-visible .cover-haze {
+    opacity: 0;
+  }
+  /* Undo the cover's shrink so distant titles stay readable */
+  .cover-title {
+    font-size: calc(14px / var(--s));
+  }
+}
+@media (min-width: 1280px) {
+  .cover-title {
+    font-size: calc(15px / var(--s));
+  }
+  .cover[data-rel="0"] .cover-title {
+    font-size: 20px;
+  }
+}
+
+/* Entrance for newly shown content; --from sets the slide direction */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from, 12px));
+  }
+}
+.enter {
+  animation: enter 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Hover sheen sweep used by ContentTile */
@@ -48,19 +185,6 @@ body {
   }
 }
 
-/* Scrollbars (dark on light) */
-::-webkit-scrollbar {
-  height: 10px;
-  width: 10px;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.22);
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.32);
-}
-
 /* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -69,5 +193,9 @@ body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+  .wing-left,
+  .wing-right {
+    transform: none;
   }
 }

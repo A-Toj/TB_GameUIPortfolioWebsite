@@ -1,3 +1,5 @@
+import type { IconName } from "@/components/ui/Icon";
+
 export type ChannelId =
   | "home"
   | "projects"
@@ -9,15 +11,25 @@ export type ChannelId =
 export interface Channel {
   id: ChannelId;
   label: string;
-  icon: string;
+  icon: IconName;
+}
+
+export interface ProjectLink {
+  label: string;
+  href: string;
 }
 
 export interface Project {
+  id: string;
   title: string;
   stack: string[];
   blurb: string;
   highlights: string[];
-  link?: string;
+  /** Cover glyph (see components/ui/Icon.tsx) and photo, used when there is no screenshot. */
+  icon: IconName;
+  cover?: string;
+  image?: { src: string; srcSet: string; alt: string };
+  links: ProjectLink[];
 }
 
 export interface Role {

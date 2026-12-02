@@ -8,10 +8,10 @@
 ## Profile
 
 - **Name:** Tanroj Billing
-- **Title:** Cybersecurity & Full-Stack Developer
+- **Title:** Cybersecurity & Full-Stack Developer, EMT
 - **Location:** Turlock, CA, USA
-- **Education:** B.S. Computer Science, Concentration in Cybersecurity — California State University, Stanislaus (expected May 2026)
-- **Certifications:** Google IT Support Professional Certificate (in progress); AWS Certified Security – Specialty (in progress)
+- **Education:** B.S. Computer Science, Concentration in Cybersecurity — California State University, Stanislaus (May 2026)
+- **Certifications:** Google IT Support Professional Certificate; National Registry EMT (NREMT); CPR (American Heart Association)
 - **Email:** tanrojb@gmail.com
 - **GitHub:** https://github.com/A-Toj
 - **LinkedIn:** https://www.linkedin.com/in/tanroj-billing-97a4bb37a
@@ -31,6 +31,15 @@ full stack, from planning to deployment.
 
 ## Projects
 
+- **[Pinboard](https://github.com/A-Toj/pinboard)** ([demo](https://tanrojbilling.com/demos/pinboard.html)) (Electron, JavaScript, HTML Canvas, Node.js): A desktop
+  whiteboard where photos hang as polaroids that swing as you move them. Features a custom canvas engine with spring and
+  pendulum physics, a strategy-game camera with a minimap, and export of a whole board to a single HTML file.
+- **[Home Server Network](https://github.com/A-Toj/home-server-network)** (Proxmox, Ubuntu Server, Docker, Tailscale,
+  Immich): A self-hosted home lab on a mini PC, reachable from anywhere over Tailscale with nothing exposed to the
+  internet. SSH only over Tailscale with key login, a firewall, login alerts, and access rules for a shared user.
+- **[Photo Assistant](https://github.com/A-Toj/photo-assistant)** (Python, FastAPI, Claude Agent SDK, Docker): A private
+  chat app where a locked-down Claude agent searches a self-hosted Immich photo library and builds albums. Per-user
+  sign-in, encrypted sessions, audit log, rate limits and alerts, covered by 35 automated tests.
 - **Car Dealership Database System** (PHP, MariaDB, SQL, JavaScript): A 16-table MariaDB
   relational database with a PHP/CSS web interface modeling a full car-dealership operation.
   Includes a multi-filter vehicle search and a browser-based SQL query console; reduced
@@ -47,9 +56,17 @@ full stack, from planning to deployment.
 - **Co-Founder & Web Developer, Moderni Tech (Web Design Studio)** — June 2026 to present.
   Builds responsive custom websites for small businesses, owning the full process from
   client conversation through design, build, and launch.
-- **Operations Assistant, Billing Trucking Inc.** — May 2023 to April 2025. Provided IT
-  support and maintained hardware/software for drivers; managed audit-ready logistics
-  paperwork.
+- **Operations Assistant / IT Support, Billing Trucking Inc.** — May 2023 to present. Coordinates daily
+  operations with drivers, dispatchers, brokers and clients; troubleshoots technical problems for drivers and staff;
+  manages invoices, bills of lading, maintenance records, and DOT and tax files.
+- **Medical Screener / Receptionist, Turlock Nursing Rehab Center** — Nov 2021 to Apr 2022. Screened and checked in
+  more than 10,000 visitors and staff at a care facility; routed calls and tracked supply levels.
+
+## Beyond tech
+
+- Nationally Registered EMT, trained in patient assessment, triage and vital signs, with AHA CPR certification.
+- **Languages:** English and Punjabi (fluent), Hindi, Spanish (conversational)
+- **Interests:** Reading, weightlifting, basketball, playing music, self-education
 
 ## Links
 

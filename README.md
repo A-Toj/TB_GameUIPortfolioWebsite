@@ -14,8 +14,10 @@ Open http://localhost:3000.
 
 ## Controls
 
-- **← / →** — switch dashboard channels (blades)
-- **Click a blade** — jump to a channel
+- **← / →** (or the LB / RB buttons): switch dashboard channels
+- **Click a channel name**: jump to it
+- **Esc** (or the B button): back to home
+- On the project shelf, ← / → move between projects while a cover has focus.
 - Home tiles deep-link into their channels, just like the 360 dashboard.
 
 ## Structure
@@ -23,19 +25,20 @@ Open http://localhost:3000.
 ```
 app/                 # Next.js App Router (layout, page, global styles)
 components/
-  dashboard/         # BladeNav, GamertagBar, ContentTile, ChannelContent, DashboardShell
-  ui/                # GlowBackground
+  dashboard/         # DashboardShell, BladeNav, GamertagBar, ContentTile, SkillTree
+    channels/        # one file per channel: Home, Projects, Experience, About, Contact
+  ui/                # GlowBackground, Icon
 lib/                 # data.ts (resume content) + types.ts
-public/              # static assets (drop resume.pdf and gamerpic.png here)
+public/              # static assets: resume.pdf, images/, demos/ (self-contained project demos)
 ```
 
 ## To personalize
 
 All content lives in [`lib/data.ts`](lib/data.ts):
 
-- Replace `github` / `linkedin` placeholder URLs (`your-handle`).
-- Drop your resume PDF at `public/resume.pdf` (the "Download Resume" button points there).
-- Optional: add a `public/gamerpic.png` and swap the "TB" initials avatar for an image.
+- Projects: the first entry in `projects` is featured on Home. Give a project an `image` for a
+  screenshot cover, or just an `icon` for a plain one, and list its `links`.
+- Photos and the resume live in `public/`; their paths are set at the top of `lib/data.ts`.
 
 ## Deploy (GitHub Pages)
 

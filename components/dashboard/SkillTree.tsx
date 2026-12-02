@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import { skillTree } from "@/lib/data";
 import { ICONS } from "./skillIcons";
 
@@ -19,8 +19,8 @@ const DRAWN = SEG - GAP_DEG;
 const CIRC = 2 * Math.PI * RING_R;
 const ARC_LEN = (DRAWN / 360) * CIRC;
 
-const GRAY = "#9aa09a";
-const GRAY_SOFT = "#bcc2bc";
+const GRAY = "#8b9296";
+const GRAY_SOFT = "#c6cbcd";
 
 // Per-branch color palette
 const BRANCH_COLORS: Record<string, { main: string; deep: string }> = {
@@ -31,6 +31,7 @@ const BRANCH_COLORS: Record<string, { main: string; deep: string }> = {
   it:           { main: "#ef5350", deep: "#c62828" },
   cloud:        { main: "#1f9e12", deep: "#107c10" },
   server:       { main: "#1f9e12", deep: "#107c10" },
+  ems:          { main: "#f08a24", deep: "#b45309" },
 };
 
 function branchColor(id: string) {
@@ -73,10 +74,12 @@ function fanPositions(
 function Pips({ level, color }: { level: number; color: string }) {
   return (
     <span className="ml-auto flex shrink-0 items-center gap-1">
+      <span className="sr-only">level {level} of 3</span>
       {[1, 2, 3].map((p) => (
         <span
           key={p}
-          className={`h-1.5 w-1.5 rounded-full ${p <= level ? "" : "bg-neutral-300"}`}
+          aria-hidden
+          className={`h-2 w-2 rounded-full ${p <= level ? "" : "bg-steel-300"}`}
           style={p <= level ? { backgroundColor: color } : undefined}
         />
       ))}
@@ -90,9 +93,9 @@ export default function SkillTree() {
   const activeColor = branchColor(active.id);
 
   return (
-    <div>
-      <div className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-neutral-600">
-        <span>Hover a branch to expand it</span>
+    <div className="panel p-5 sm:p-6">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-steel-600">
+        <span>Hover or pick a branch to expand it</span>
         <span className="flex items-center gap-1.5">
           <span className="h-3 w-3 rounded-full" style={{ border: "2px solid #2196f3" }} />
           dev
@@ -106,25 +109,28 @@ export default function SkillTree() {
           infra
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded-full border-2 border-dashed border-neutral-400" />
+          <span className="h-3 w-3 rounded-full" style={{ border: "2px solid #f08a24" }} />
+          care
+        </span>
+        <span className="flex items-center gap-1.5">
+          <span className="h-3 w-3 rounded-full border-2 border-dashed border-steel-500" />
           learning
         </span>
       </div>
 
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">
+      <div className="mt-2 flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-8">
         {/* radial hub */}
-        <div className="relative mx-auto w-full max-w-[520px] lg:mx-0 lg:flex-1">
+        <div className="relative mx-auto w-full max-w-[min(540px,calc(100dvh-330px))] min-w-[min(100%,320px)]">
           <svg
-            viewBox="0 0 1000 1000"
+            viewBox="25 25 950 950"
             className="h-auto w-full select-none"
-            role="img"
-            aria-label="Radial skill tree"
+            aria-hidden="true"
           >
             <defs>
               <radialGradient id="nodeGloss" cx="50%" cy="30%" r="75%">
                 <stop offset="0%" stopColor="#ffffff" />
-                <stop offset="60%" stopColor="#fbfdf7" />
-                <stop offset="100%" stopColor="#edf3e4" />
+                <stop offset="60%" stopColor="#fafbfb" />
+                <stop offset="100%" stopColor="#e6eaeb" />
               </radialGradient>
             </defs>
 
@@ -153,15 +159,15 @@ export default function SkillTree() {
             })}
 
             {/* center hub */}
-            <circle cx={CENTER} cy={CENTER} r={RING_R - RING_W / 2 - 6} fill="rgba(255,255,255,0.45)" />
+            <circle cx={CENTER} cy={CENTER} r={RING_R - RING_W / 2 - 6} fill="#ffffff" />
             <text
               x={CENTER}
               y={CENTER + 15}
               textAnchor="middle"
               className="font-display"
-              fontWeight={700}
+              fontWeight={600}
               fontSize={46}
-              fill="#171717"
+              fill="#181c1e"
               letterSpacing="4"
             >
               SKILLS
@@ -183,13 +189,9 @@ export default function SkillTree() {
               return (
                 <motion.g
                   key={`branch-${b.id}`}
-                  animate={{ opacity: on ? 1 : 0.4 }}
+                  animate={{ opacity: on ? 1 : 0.62 }}
                   transition={{ duration: 0.4, ease: "easeOut" }}
                   style={{ pointerEvents: "none" }}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`${b.name} skills`}
-                  onFocus={() => setActiveId(b.id)}
                 >
                   {/* skill connectors */}
                   {b.skills.map((s, j) => (
@@ -293,7 +295,7 @@ export default function SkillTree() {
                     className="font-display"
                     fontWeight={700}
                     fontSize={13}
-                    fill={on ? deep : "#737373"}
+                    fill={on ? deep : "#545b5f"}
                     style={{ pointerEvents: "none" }}
                   >
                     {b.monogram}
@@ -313,7 +315,6 @@ export default function SkillTree() {
                 fill="transparent"
                 pointerEvents="all"
                 style={{ cursor: "pointer" }}
-                aria-hidden="true"
                 // onMouseMove re-asserts the branch on every pointer move, so a
                 // missed mouseenter (fast movement, or re-entering from the center
                 // hole / outer corners) can never leave the side panel "stuck".
@@ -326,20 +327,32 @@ export default function SkillTree() {
           </svg>
         </div>
 
-        {/* info panel */}
-        <div className="w-full lg:w-[330px] lg:shrink-0">
-          <div className="overflow-hidden rounded-2xl border border-white/70 bg-white/80 p-5 shadow-tile">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={active.id}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22, ease: "easeOut" }}
-              >
+        {/* info panel: branch picker for keyboard, touch and screen readers, then the skills */}
+        <div className="w-full lg:w-[400px] lg:shrink-0">
+          <div role="group" aria-label="Skill branches" className="flex flex-wrap gap-1.5">
+            {skillTree.map((b) => {
+              const on = b.id === activeId;
+              return (
+                <button
+                  key={b.id}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setActiveId(b.id)}
+                  className={`rounded-control border px-2.5 py-1 text-sm font-medium transition-colors ${
+                    on ? "text-white" : "border-steel-300 bg-white text-steel-700 hover:border-steel-500"
+                  }`}
+                  style={on ? { backgroundColor: branchColor(b.id).deep, borderColor: branchColor(b.id).deep } : undefined}
+                >
+                  {b.name}
+                </button>
+              );
+            })}
+          </div>
+          <div aria-live="polite" className="mt-4 min-h-[292px] border-t border-steel-300 pt-4">
+            <div key={active.id} className="enter [--from:0px]">
                 <div className="flex items-center gap-3">
                   <span
-                    className="grid h-10 w-10 shrink-0 place-items-center rounded-xl font-display text-[11px] font-bold text-white shadow-glow"
+                    className="grid h-10 w-10 shrink-0 place-items-center rounded-control font-display text-xs font-semibold text-white"
                     style={{
                       background: `linear-gradient(to bottom right, ${activeColor.main}, ${activeColor.deep})`,
                     }}
@@ -347,10 +360,10 @@ export default function SkillTree() {
                     {active.monogram}
                   </span>
                   <div>
-                    <h3 className="font-display text-lg font-semibold leading-tight text-neutral-900">
+                    <h2 className="font-display text-[22px] font-semibold leading-tight text-steel-900">
                       {active.name}
-                    </h3>
-                    <p className="text-[11px] uppercase tracking-wider text-neutral-600">
+                    </h2>
+                    <p className="text-sm text-steel-600">
                       {active.tagline}
                     </p>
                   </div>
@@ -359,7 +372,7 @@ export default function SkillTree() {
                   {active.skills.map((s) => (
                     <li key={s.name} className="flex h-11 items-center gap-3">
                       <span
-                        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-neutral-300 bg-white"
+                        className="grid h-9 w-9 shrink-0 place-items-center rounded-control border border-steel-300 bg-white"
                         style={{ color: activeColor.deep }}
                       >
                         <svg
@@ -373,9 +386,9 @@ export default function SkillTree() {
                           dangerouslySetInnerHTML={{ __html: ICONS[s.icon] ?? "" }}
                         />
                       </span>
-                      <span className="truncate text-sm text-neutral-700">{s.name}</span>
+                      <span className="truncate text-[15px] text-steel-800">{s.name}</span>
                       {s.note && (
-                        <span className="shrink-0 rounded bg-neutral-200 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-neutral-600">
+                        <span className="shrink-0 rounded bg-steel-200 px-1.5 py-0.5 text-xs font-medium text-steel-700">
                           {s.note}
                         </span>
                       )}
@@ -383,8 +396,7 @@ export default function SkillTree() {
                     </li>
                   ))}
                 </ul>
-              </motion.div>
-            </AnimatePresence>
+            </div>
           </div>
         </div>
       </div>

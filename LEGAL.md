@@ -76,13 +76,14 @@ That means:
 - **Third-party code** you are shipping — all permissively licensed, no attribution page
   required, but keep the licenses intact in `node_modules`:
   - Next.js, React, Tailwind CSS, framer-motion — **MIT**.
-  - Inter & Rajdhani fonts — **SIL Open Font License 1.1** (free for commercial use).
+  - Barlow & Barlow Semi Condensed fonts — **SIL Open Font License 1.1** (free for commercial use).
+  - Interface icons in `components/ui/Icon.tsx` are from Lucide — **ISC** (some derived from Feather, **MIT**).
   - axe-core (dev-only, not shipped) — **MPL 2.0**.
 - **Client work referenced** (billingtrucking.com, the jewelry storefront): make sure you
   have permission to showcase client projects, especially screenshots or logos. Naming a
   launched public site is generally fine; using a client's logo/branding may need consent.
 - **Do not** use third-party images, icons, or logos you do not have a license for. The
-  current site uses only your own photos and text glyphs, so you are clean.
+  current site uses only your own photos, your own app screenshots, and the icons listed above.
 
 ---
 

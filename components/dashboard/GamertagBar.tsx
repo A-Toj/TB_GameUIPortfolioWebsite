@@ -1,24 +1,32 @@
-import { profile } from "@/lib/data";
+import { media, profile } from "@/lib/data";
 
 export default function GamertagBar() {
   return (
-    <div className="flex items-center gap-3 rounded-xl border border-white/70 bg-white/80 px-3 py-2 shadow-tile">
-      <div className="grid h-10 w-10 place-items-center rounded-lg bg-gradient-to-br from-xbox-green to-xbox-deep font-display text-lg font-bold text-white shadow-glow">
-        TB
-      </div>
+    <div className="panel flex items-center gap-3 py-1.5 pl-1.5 pr-4">
+      <img
+        src={media.avatar}
+        alt=""
+        width={40}
+        height={40}
+        decoding="async"
+        className="h-10 w-10 rounded-control object-cover"
+      />
       <div className="leading-tight">
-        <div className="flex items-center gap-2">
-          <span className="font-display text-sm font-semibold text-neutral-800">
-            {profile.gamertag}
+        <p className="font-display text-base font-semibold text-steel-900">{profile.gamertag}</p>
+        <p className="flex items-center gap-2 text-[13px] text-steel-600">
+          <span className="font-medium text-xbox-deep">{profile.status}</span>
+          <span className="flex items-center gap-1">
+            <span
+              aria-hidden
+              className="grid h-4 w-4 place-items-center rounded-full bg-steel-600 text-[10px] font-semibold text-white"
+            >
+              G
+            </span>
+            <span className="sr-only">Gamerscore</span>
+            {profile.gamerscore.toLocaleString("en-US")}
           </span>
-          <span className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-xbox-deep">
-            <span className="h-2 w-2 rounded-full bg-xbox-green shadow-glow" />
-            {profile.status}
-          </span>
-        </div>
-        <div className="text-[11px] text-neutral-600">
-          {profile.gamerscore.toLocaleString()} G • {profile.location}
-        </div>
+          <span className="hidden sm:inline">{profile.location}</span>
+        </p>
       </div>
     </div>
   );

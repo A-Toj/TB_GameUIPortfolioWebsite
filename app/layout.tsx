@@ -1,17 +1,20 @@
-import type { Metadata } from "next";
-import { Inter, Rajdhani } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Barlow, Barlow_Semi_Condensed } from "next/font/google";
 import "./globals.css";
 import { profile, projects, education, skills } from "@/lib/data";
 
-const sans = Inter({
+// One superfamily: Barlow for reading, its semi-condensed cut for headings. Close in
+// spirit to the humanist sans of the 360 era, and calmer than a typical "gamer" face.
+const sans = Barlow({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const display = Rajdhani({
+const display = Barlow_Semi_Condensed({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["500", "600"],
   variable: "--font-display",
   display: "swap",
 });
@@ -67,6 +70,8 @@ export const metadata: Metadata = {
     images: ["/images/og-image.jpg"],
   },
 };
+
+export const viewport: Viewport = { themeColor: "#f4f6f6" };
 
 // Structured data for search engines. Because the dashboard channels render
 // client-side (crawlers never click blades), this JSON-LD carries the full
