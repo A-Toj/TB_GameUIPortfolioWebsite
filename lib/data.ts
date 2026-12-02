@@ -61,9 +61,17 @@ export const projects: Project[] = [
       alt: "Pinboard showing a coast trip board with four pinned polaroids, sticky notes, arrows and a minimap",
     },
     links: [
+      {
+        label: "Download for Windows",
+        href: "https://github.com/A-Toj/pinboard/releases/latest/download/Pinboard-Setup.exe",
+        download: true,
+      },
       { label: "Open the demo board", href: asset("/demos/pinboard.html") },
       { label: "View on GitHub", href: "https://github.com/A-Toj/pinboard" },
     ],
+    note:
+      "Windows 10 or 11, 64-bit installer, about 120 MB. It isn't code-signed yet, so Windows may " +
+      "show a SmartScreen warning: choose More info, then Run anyway.",
   },
   {
     id: "home-server",

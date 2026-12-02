@@ -31,7 +31,7 @@ full stack, from planning to deployment.
 
 ## Projects
 
-- **[Pinboard](https://github.com/A-Toj/pinboard)** ([demo](https://tanrojbilling.com/demos/pinboard.html)) (Electron, JavaScript, HTML Canvas, Node.js): A desktop
+- **[Pinboard](https://github.com/A-Toj/pinboard)** ([demo](https://tanrojbilling.com/demos/pinboard.html), [Windows installer](https://github.com/A-Toj/pinboard/releases/latest/download/Pinboard-Setup.exe)) (Electron, JavaScript, HTML Canvas, Node.js): A desktop
   whiteboard where photos hang as polaroids that swing as you move them. Features a custom canvas engine with spring and
   pendulum physics, a strategy-game camera with a minimap, and export of a whole board to a single HTML file.
 - **[Home Server Network](https://github.com/A-Toj/home-server-network)** (Proxmox, Ubuntu Server, Docker, Tailscale,

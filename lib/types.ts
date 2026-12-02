@@ -17,6 +17,8 @@ export interface Channel {
 export interface ProjectLink {
   label: string;
   href: string;
+  /** A file download (stays in this tab) rather than a page link. */
+  download?: boolean;
 }
 
 export interface Project {
@@ -30,6 +32,8 @@ export interface Project {
   cover?: string;
   image?: { src: string; srcSet: string; alt: string };
   links: ProjectLink[];
+  /** Small print under the buttons. */
+  note?: string;
 }
 
 export interface Role {

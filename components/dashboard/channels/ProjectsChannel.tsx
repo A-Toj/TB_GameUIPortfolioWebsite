@@ -98,20 +98,34 @@ export default function ProjectsChannel() {
             <div>
               <Bullets items={project.highlights} />
               <div className="mt-5 flex flex-wrap gap-3">
-                {project.links.map((link) => (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`${link.label}: ${project.title} (opens in a new tab)`}
-                    className="btn-primary"
-                  >
-                    {link.label}
-                    <Icon name="external" className="h-4 w-4" />
-                  </a>
-                ))}
+                {/* The first link is the main action; the rest are plain */}
+                {project.links.map((link, i) =>
+                  link.download ? (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      aria-label={`${link.label}: ${project.title} installer`}
+                      className={i === 0 ? "btn-primary" : "btn-plain"}
+                    >
+                      <Icon name="download" className="h-[18px] w-[18px]" />
+                      {link.label}
+                    </a>
+                  ) : (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${link.label}: ${project.title} (opens in a new tab)`}
+                      className={i === 0 ? "btn-primary" : "btn-plain"}
+                    >
+                      {link.label}
+                      <Icon name="external" className="h-4 w-4" />
+                    </a>
+                  )
+                )}
               </div>
+              {project.note && <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-steel-600">{project.note}</p>}
             </div>
           </div>
       </div>
