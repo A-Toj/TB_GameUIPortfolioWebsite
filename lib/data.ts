@@ -80,8 +80,8 @@ export const projects: Project[] = [
       { label: "View on GitHub", href: "https://github.com/A-Toj/pinboard" },
     ],
     note:
-      "Windows 10 or 11, 64-bit installer, about 120 MB. It isn't code-signed yet, so Windows may " +
-      "show a SmartScreen warning: choose More info, then Run anyway.",
+      "Windows 10 or 11, 64-bit installer, about 120 MB, signed by Tanroj Billing. Windows may still " +
+      "show a SmartScreen warning for a new release: check the publisher, then choose More info and Run anyway.",
   },
   {
     id: "home-server",
